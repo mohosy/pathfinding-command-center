@@ -1,0 +1,144 @@
+:root {
+  --bg: #0b1220;
+  --card: #121d31;
+  --text: #e8f0ff;
+  --line: #2d3f60;
+  --accent: #4db7ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Sora", "Segoe UI", sans-serif;
+  color: var(--text);
+  background: linear-gradient(180deg, #060a14, #0d1627 60%, #0b1220);
+}
+
+.layout {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.2rem;
+  display: grid;
+  gap: 1rem;
+}
+
+header h1 {
+  margin: 0;
+  font-size: clamp(1.3rem, 3vw, 2rem);
+}
+
+header p {
+  margin: 0.4rem 0 0;
+  opacity: 0.8;
+}
+
+.controls {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0.9rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(220px, 1fr));
+  gap: 0.8rem;
+  align-items: end;
+}
+
+label {
+  display: grid;
+  gap: 0.35rem;
+}
+
+input,
+select,
+button {
+  font: inherit;
+  color: var(--text);
+  background: #0c1526;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.55rem 0.65rem;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--accent);
+}
+
+.buttons {
+  grid-column: span 2;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(120px, 1fr));
+  gap: 0.65rem;
+}
+
+.hint {
+  grid-column: span 2;
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.legend {
+  grid-column: span 2;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  font-size: 0.8rem;
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.legend i {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  border: 1px solid #00000066;
+  display: inline-block;
+}
+
+.start { background: #21d07a; }
+.goal { background: #ef476f; }
+.wall { background: #293142; }
+.weight { background: #ffd166; }
+.visited { background: #4cc9f0; }
+.path { background: #f7ff61; }
+
+.board-wrap {
+  background: #0f1a2d;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: min(72vh, 700px);
+}
+
+@media (max-width: 780px) {
+  .controls {
+    grid-template-columns: 1fr;
+  }
+
+  .buttons,
+  .hint,
+  .legend {
+    grid-column: span 1;
+  }
+
+  .buttons {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

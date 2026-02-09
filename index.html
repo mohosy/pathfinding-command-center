@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pathfinding Command Center</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="layout">
+    <header>
+      <h1>Pathfinding Command Center</h1>
+      <p>Interactive grid routing demo with BFS, Dijkstra, and A* animation.</p>
+    </header>
+
+    <section class="controls">
+      <label>
+        Algorithm
+        <select id="algorithm">
+          <option value="bfs">BFS</option>
+          <option value="dijkstra">Dijkstra</option>
+          <option value="astar">A*</option>
+        </select>
+      </label>
+
+      <label>
+        Animation Speed
+        <input id="speed" type="range" min="10" max="80" value="30" />
+      </label>
+
+      <div class="buttons">
+        <button id="run">Run</button>
+        <button id="maze">Maze</button>
+        <button id="clearSearch">Clear Search</button>
+        <button id="reset">Reset Grid</button>
+      </div>
+
+      <p class="hint">
+        Draw walls with click-drag. Right click toggles weighted cells. Shift+click sets start and Alt+click sets goal.
+      </p>
+      <p class="legend">
+        <span><i class="start"></i>Start</span>
+        <span><i class="goal"></i>Goal</span>
+        <span><i class="wall"></i>Wall</span>
+        <span><i class="weight"></i>Weight (x5)</span>
+        <span><i class="visited"></i>Visited</span>
+        <span><i class="path"></i>Final Path</span>
+      </p>
+    </section>
+
+    <section class="board-wrap">
+      <canvas id="board"></canvas>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
